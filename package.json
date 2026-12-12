@@ -1,0 +1,18 @@
+{
+  "name": "tmcart-playwright-pom",
+  "version": "1.0.0",
+  "description": "TMCart E2E automation with Playwright, TypeScript and Page Object Model (POManager)",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:register": "playwright test --project=register",
+    "test:business": "playwright test --project=business --no-deps",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2"
+  }
+}
