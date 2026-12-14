@@ -30,13 +30,22 @@ export class CheckoutPage extends BasePage {
     const method = this.page
       .locator('input[name="payment_method"][value="cod"], input[name="payment_method"][value="bank_transfer"]')
       .first();
-    await method.check({ force: true });
+    // The theme hides the real radio button, so click it from inside the page.
+    await method.evaluate((el: HTMLInputElement) => {
+      if (!el.checked) el.click();
+    });
     await expect(method).toBeChecked();
   }
 
   async placeOrder(): Promise<void> {
+    // The terms box may be hidden too, or not present at all.
     const terms = this.page.locator('input[name="agree_terms_and_policy"]');
-    if (await terms.isVisible()) await terms.check();
+    if (await terms.count()) {
+      await terms.last().evaluate((el: HTMLInputElement) => {
+        if (!el.checked) el.click();
+      });
+      await expect(terms.last()).toBeChecked();
+    }
 
     await this.page.getByRole('button', { name: /^\s*(check\s?out|place order)/i }).first().click();
   }
